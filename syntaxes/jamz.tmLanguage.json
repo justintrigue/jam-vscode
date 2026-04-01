@@ -3,10 +3,10 @@
 	"name": "JAMZ",
 	"patterns": 
 	[
+		{"include": "#comment"  },
 		{"include": "#embedded" },
-		{"include": "#string"   },
-		{"include": "#keyword"  },
-		{"include": "#comment"  }
+		{"include": "#statements" },
+		{"include": "#string"   }
 	],
 	"repository": 
 	{
@@ -23,138 +23,19 @@
 					],
 					"contentName": "meta.embedded.block.rexx",
 					"name": "keyword.operator.jamz"
+				},
+				{
+					"begin": "^//",
+					"end": "^..",
+					"patterns": [
+						{"include": "source.jcl"}
+					]
 				}
 			]
 		},
-		"keyword": 
-		{
-			"patterns": 
-			[
-				{
-					"begin": "^\\.\\.\\s*(?i)(SET|REXX)\\b",
-					"end": "$",
-					"contentName": "meta.embedded.block.rexx",
-					"patterns":
-					[
-						{"include": "source.rexx"},
-						{
-							"begin": "\\[",
-							"end": "\\]",
-							"patterns":
-							[
-								{"include": "source.rexx"}
-							],
-							"contentName": "meta.embedded.block.rexx",
-							"name": "keyword.operator.jamz"
-						}
-					],
-					"name": "keyword.other.jamz"
-				},
-				{
-					"match": "^\\.\\.\\s*(?i)(ASKQU|ASKQ|ASKU|ASK)\\s+([A-Za-z!?_@#$][!?_@#$.A-Za-z0-9]*)?\\b\\s*('.*')\\s+(.+)?",
-					"captures":
-					{
-						"0": {"name": "keyword.other.jamz"},
-						"2": {"name": "variable.rexx"},
-						"3": {
-								"name": "string.quoted.jamz",
-								"patterns":
-								[
-									{
-										"begin": "\\[",
-										"end": "\\]",
-										"patterns":
-										[
-											{"include": "source.rexx"}
-										],
-										"contentName": "meta.embedded.block.rexx",
-										"name": "keyword.operator.jamz"
-									}
-								]
-							 },
-						"4": {"name": "string.unquoted.jamz"}
-					},
-					"name": "source.jamz"
-				},
-				{
-					"match": "^\\.\\.\\s*(?i)(ASKQU|ASKQ|ASKU|ASK)\\s+([A-Za-z!?_@#$][!?_@#$.A-Za-z0-9]*)?\\b\\s*(.+?)?\\s+(.+)?",
-					"captures":
-					{
-						"0": {"name": "keyword.other.jamz"},
-						"2": {"name": "variable.rexx"},
-						"3": {
-								"name": "string.unquoted.jamz",
-								"patterns":
-								[
-									{
-										"begin": "\\[",
-										"end": "\\]",
-										"patterns":
-										[
-											{"include": "source.rexx"}
-										],
-										"contentName": "meta.embedded.block.rexx",
-										"name": "keyword.operator.jamz"
-									}
-								]
-							 },
-						"4": {"name": "string.unquoted.jamz"}
-					},
-					"name": "source.jamz"
-				},
-				{
-					"match": "^\\.\\.\\s*(?i)MACRO\\s+DEFINE\\s+([A-Za-z!?_@#$][A-Za-z0-9!?_@#$.]*)\\b",
-					"captures":
-					{
-						"1": {"name": "entity.name.function.jamz"}
-					},
-					"name": "keyword.other.jamz"
-				},
-				{
-					"match": "^\\.\\.\\s*(?i)MACRO\\s+(END|EXIT)\\b",
-					"name": "keyword.other.jamz"
-				},
-				{
-					"match": "^\\.\\.\\s*(?i)MACRO\\s+(?!DEFINE|END|EXIT)([A-Za-z!?_@#$][A-Za-z0-9!?_@#$.]*)\\b",
-					"captures":
-					{
-						"1": {"name": "entity.name.function.jamz"}
-					},
-					"name": "keyword.other.jamz"
-				},
-				{
-					"match": "(?i)MACRO\\s+(?!DEFINE|END|EXIT)([A-Za-z!?_@#$][A-Za-z0-9!?_@#$.]+)\\b",
-					"captures":
-					{
-						"1": {"name": "entity.name.function.jamz"}
-					},
-					"name": "keyword.other.jamz"
-				},
-				{
-					"match": "^\\.\\.\\s*(?i)(IF|ELSE|SELECT|WHEN|OTHERWISE|END|QUIT)\\b",
-					"name": "keyword.control.jamz"
-				},
-				{
-					"match": "[-,]$",
-					"name": "keyword.operator.jamz"
-				},
-				{
-					"match": "\\b(?i)(END|CANCEL|READ|PARSE|WHERE|TO|BY|PUSH|POP|FIRST|NEXT|PREV|LAST|AFTER|BEFORE|EASTER)\\b",
-					"name": "keyword.other.jamz"
-				},
-				{
-					"match": "^\\.\\.\\s*\\*",
-					"name": "keyword.other.jamz"
-				},
-				{
-					"match": "^\\.\\.\\s*(?i)(ARGS|AUTO|BACKUP|BR14|CATALOG|COMPRESS|COPY|DATEVARS|DELETE|FOR|GETOUT|GET|HELP|INCLUDE|JCL|JOB|LISTCAT|LISTVTOC|MACRO|MAP|MOUNT|OPTION|PUT|QUEUED|QUEUE|RECOVER|RENAME|REPRO|RESTORE|REXX|RUNON|SAY|SCRATCH|SET|SHIP|STEP|STYLE|SUBMIT|SUDO|TABLE|TSO|UNCATALOG|UNMOUNT|USS|XEQ|XMIT)\\b",
-					"name": "keyword.other.jamz"
-				},
-				{
-					"match": "^\\.\\.\\s*(?i)(?!ARGS|AUTO|BACKUP|BR14|CATALOG|COMPRESS|COPY|DATEVARS|DELETE|FOR|GETOUT|GET|HELP|INCLUDE|JCL|JOB|LISTCAT|LISTVTOC|MACRO|MAP|MOUNT|OPTION|PUT|QUEUED|QUEUE|RECOVER|RENAME|REPRO|RESTORE|REXX|RUNON|SAY|SCRATCH|SET|SHIP|STEP|STYLE|SUBMIT|SUDO|TABLE|TSO|UNCATALOG|UNMOUNT|USS|XEQ|XMIT)\\b.*",
-					"name": "invalid.illegal.jamz"
-				}
-			]
+		"numeric": {
+			"match": "\\s+[+-]?(\\d+)(\\.\\d+)?\\b",
+			"name": "constant.numeric.jamz"
 		},
 		"string": 
 		{
@@ -165,7 +46,7 @@
 					"end": "\"",
 					"patterns": 
 					[
-						{"include": "embedded"}
+						{"include": "#embedded"}
 					],
 					"name": "string.quoted.double.jamz"
 				},
@@ -174,12 +55,28 @@
 					"end": "'",
 					"patterns": 
 					[
-						{"include": "embedded"}
+						{"include": "#embedded"}
 					],
 					"name": "string.quoted.single.jamz"
 				}
 			]
 		},
+
+		"dataset": {
+			"patterns": [
+				{
+					"comment": "Account for &symbols.. and embeds, otherwise standard unquoted data set. Significantly easier to accept leading digits",
+					"match": "\\s+(?i)(?:(?:\\&\\w+\\.|\\[.+\\]|[A-Z@$#0-9]){1,8}(?:[.(](?=[)]|\\w)|\\b))+",
+					"name": "constant.language.dsn.jamz",
+					"patterns": [{ "include": "#embedded" }]
+				},
+				{
+					"match": ".+\\b",
+					"name": "invalid.illegal.dsn.jamz"
+				}
+			]
+		},
+		
 		"comment": 
 		{
 			"patterns": 
@@ -187,6 +84,209 @@
 				{
 					"match": "^\\.\\.\\s*\\.\\s+.*",
 					"name": "comment.line.jamz"
+				},
+				{
+					"match": "^\\.\\.\\s*\\*\\s+.*",
+					"name": "comment.block.style.jamz"
+				}
+			]
+		},
+		
+		"statements": 
+		{
+			"begin": "^(\\.\\.)\\s*",
+			"end": "$",
+			"beginCaptures": {
+				"1": { "name": "keyword.operator.leader.jamz"}
+			},
+			"patterns": [
+				{ "include": "#generator-verbs" },
+				{ "include": "#control-verbs" },
+				{ "include": "#action-verbs" },
+				{
+					"match": "[-,]$",
+					"name": "keyword.operator.continue.jamz"
+				}
+			],
+			"name": "meta.statement.jamz"
+		},
+
+		"generic": {
+			"patterns": [
+				{ "include": "#embedded" },
+				{ "include": "#numeric" },
+				{ "name": "string.unquoted.jamz" }
+			]
+		},
+
+		"generic-continuation": {
+			"patterns": [
+				{
+					"begin": "-$", 
+					"end": "\\.\\.(.+?)(?=-|$)",
+					"endCaptures": {
+						"1": { "patterns": [{ "include": "#generic" }]}
+					},
+					"name": "meta.statement.continued.jamz"
+				},
+				{ "include": "#generic" }
+			]
+		},
+
+		"parameter": {
+			"patterns": [
+				{ "include": "#embedded" },
+				{ "include": "#string" },
+				{ "include": "#numeric" },
+				{ "name": "variable.paramater.jamz" }
+			]
+		},
+
+		"parameter-continuation": {
+			"patterns": [
+				{
+					"begin": "-$", 
+					"end": "\\.\\.(.+?)(?=-|$)",
+					"endCaptures": {
+						"1": { "patterns": [{ "include": "#parameter" }]}
+					},
+					"name": "meta.statement.continued.jamz"
+				},
+				{ "include": "#parameter" }
+			]
+		},
+
+		
+		"generator-verbs": {
+			"patterns": [
+				{
+					"begin": "\\G(?i)(BACKUP|BR14|(?:UN)?CATALOG|COMPRESS|COPY|DELETE|GETOUT|GET|HELP|INCLUDE|JCL|JOB|LIST(?:CAT|VTOC)|MOUNT|OPTION|PUT|QUEUED?|RECOVER|RENAME|REPRO|RESTORE|RUNON|SCRATCH|SHIP|STEP|SUBMIT|SUDO|TABLE|TSO|UNMOUNT|USS|XEQ|XMIT)",
+					"end": "$",
+					"name": "meta.statement.generator.jamz",
+					"beginCaptures": {
+						"1": { "name": "support.function.generator.jamz"}
+					},
+					"contentName": "string.unquoted.jamz",
+					"patterns": [
+						{ "include": "#generic-continuation" }
+					]
+				}
+			]
+		},
+		"action-verbs": {
+			"patterns": [
+				{
+					"begin": "\\G(?i)(SET|REXX|DATEVARS)\\b",
+					"end": "$",
+					"name": "support.function",
+					"contentName": "meta.statement.rexx.jamz",
+					"patterns": [
+						{"include": "source.rexx"},
+						{"include": "#embedded"}
+					]
+				},
+				{
+					"begin": "\\G(?i)SAY|STYLE",
+					"end": "$",
+					"name": "support.function.jamz",
+					"contentName": "string.unquoted.jamz",
+					"patterns": [
+						{ "include": "#generic-continuation" }
+					]
+				},
+				{
+					"begin": "\\G(?i)(READ|MAP)",
+					"end": "$",
+					"beginCaptures": {
+						"1": { "name": "support.function.reader.jamz" }
+					},
+					"patterns": [
+						{ 
+							"begin": "\\G(.+?)\\s+", 
+							"end": "$",
+							"beginCaptures": {
+								"1": { "patterns": [{ "include": "#dataset" }] }
+							},
+							"patterns": [{ "include": "#parameter-continuation" }]
+						}
+					]
+				},
+				{
+					"begin": "\\G(?i)ASKQ?U?\\s+(\\S+)?\\s+('.+')?",
+					"end": "$",
+					"name": "support.function.jamz",
+					"captures": {
+						"1": { "name": "variable.name.jamz" },
+						"2": {
+							"name": "string.quoted.jamz",
+							"patterns": [
+								{"include": "#embedded"}
+							]
+						}
+					},
+					"contentName": "string.unquoted.jamz",
+					"patterns": [
+						{"include": "#parameters"}
+					]
+				}
+			]
+		},
+		"control-verbs": 
+		{
+			"patterns": [
+				{
+					"match": "\\G(?i)MACRO\\s*(?:(END|EXIT|(?:DEFINE)?(\\s+\\w+)(.*)))",
+					"name": "keyword.control.jamz",
+					"captures": {
+						"1": { "name": "keyword.control.macro.jamz" },
+						"2": { "name": "entity.name.function.jamz" },
+						"3": { "name": "variable.parameter.jamz" }
+					}
+				},
+				{
+					"match": "\\G(?i)QUIT\\s*(CANCEL)?(.*)",
+					"name": "keyword.control.jamz",
+					"captures": {
+						"1": { "name": "keyword.control.quit.jamz" },
+						"2": { "name": "string.unquoted.jamz" }
+					}
+				},
+				{
+					"match": "\\G(?i)(IF|WHEN)\\s*(.+)?",
+					"name": "keyword.control.jamz",
+					"captures": {
+						"2": { "patterns": [ { "include": "#embedded" }]}
+					}
+				},
+				{
+					"match": "\\G(?i)FOR\\s*(?:READ)?\\s*(.+)?\\s*MACRO\\s*(.+)?",
+					"name": "keyword.control.jamz",
+					"captures": {
+						"1": { "patterns": [ { "include": "#embedded" }]},
+						"2": { "name": "entity.name.function" }
+					}
+				},
+				{
+					"match": "\\G(?i)(AUTO|ELSE|SELECT|OTHERWISE|END)",
+					"name": "keyword.control.jamz"
+				}
+			]
+		},
+		"keyword": 
+		{
+			"patterns": 
+			[
+				{
+					"match": "[-,]$",
+					"name": "keyword.operator.jamz"
+				},
+				{
+					"match": "\\b(?i)(CANCEL|READ|PARSE|WHERE|TO|BY|PUSH|POP|FIRST|NEXT|PREV|LAST|AFTER|BEFORE|EASTER)\\b",
+					"name": "keyword.other.jamz"
+				},
+				{
+					"match": "^\\.\\.\\s*\\*",
+					"name": "comment.block.jamz"
 				}
 			]
 		}
